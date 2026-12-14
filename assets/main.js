@@ -25,12 +25,19 @@
     if (closeBtn) closeBtn.addEventListener('click', function () { dialog.close(); });
   }
 
-  var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function showAll() {
     items.forEach(function (el) { el.classList.add('in'); });
-    return;
   }
+
+  if (!items.length) return;
+
+  // Content stays visible unless we can reliably animate it in.
+  if (reduce || !('IntersectionObserver' in window)) return;
+
+  document.documentElement.classList.add('js-ready');
 
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -39,7 +46,14 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
 
   items.forEach(function (el) { observer.observe(el); });
+
+  // Failsafe: nothing may stay hidden if the observer never reports.
+  window.setTimeout(function () {
+    items.forEach(function (el) {
+      if (!el.classList.contains('in')) el.classList.add('in');
+    });
+  }, 1500);
 })();
