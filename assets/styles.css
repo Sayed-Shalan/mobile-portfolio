@@ -135,8 +135,8 @@ a { color: inherit; }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: clamp(28px, 4vw, 56px);
   align-items: center;
 }
 
@@ -206,11 +206,11 @@ h1 em {
 .portrait-card {
   margin: 0;
   position: relative;
-  border-radius: 26px;
+  border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--panel);
-  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.9);
 }
 
 .portrait-card img {
@@ -219,9 +219,15 @@ h1 em {
   object-fit: cover;
 }
 
+.hero-media {
+  justify-self: end;
+  width: 100%;
+  max-width: 300px;
+}
+
 .portrait-card figcaption {
-  padding: 14px 18px;
-  font-size: 0.8rem;
+  padding: 11px 15px;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -533,7 +539,7 @@ h4 {
 /* responsive */
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-media { max-width: 380px; }
+  .hero-media { max-width: 220px; justify-self: start; }
   .case { grid-template-columns: 1fr; }
   .case .shots { order: -1; }
   .cards { grid-template-columns: repeat(2, 1fr); }
